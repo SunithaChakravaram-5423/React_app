@@ -36,6 +36,8 @@ var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
 // so never create NpgsqlConnection objects by hand alongside it.
 builder.Services.AddSingleton(_ => new NpgsqlDataSourceBuilder(connectionString).Build());
 builder.Services.AddSingleton<AuthStore>();
+builder.Services.AddSwaggerGen();
+builder.Services.AddEndpointsApiExplorer();
 
 // ---------------------------------------------------------------- auth
 builder.Services
@@ -88,7 +90,8 @@ var app = builder.Build();
 app.UseCors(FrontendPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
-
+app.UseSwagger();
+app.UseSwaggerUI();
 // ---------------------------------------------------------------- helpers
 AuthResponse IssueToken(UserDto user, Guid sessionId)
 {
